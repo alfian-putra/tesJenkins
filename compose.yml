@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7.0
+    restart: always
+    ports:
+      - 27017:27017
+    networks:
+      - backend
+  webapp:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: Production
+    depends_on:
+      - mongo
+    ports:
+      - 5000:5000
+    networks:
+      - backend
+networks:
+  backend:
