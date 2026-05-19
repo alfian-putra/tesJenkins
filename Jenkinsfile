@@ -5,7 +5,7 @@ pipeline {
         stage('Build') {
             steps {
                 // Build your project
-                sh 'docker compose up'
+                sh 'docker compose up -d'
             }
         }
     }
